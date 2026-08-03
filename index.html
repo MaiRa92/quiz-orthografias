@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="el" data-theme="play">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Το Ταξίδι των Καταλήξεων — Κουίζ Ορθογραφίας</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ ΘΕΜΑΤΑ / ΑΝΤΙΘΕΣΗ ============ */
+:root{
+  --bg:#E6F0FF;
+  --bg-2:#DCE9FF;
+  --card:#FFFFFF;
+  --ink:#1E2050;
+  --muted:#5B5F92;
+  --line:#1E2050;
+  --pink:#FF5D8F;
+  --teal:#12BEB8;
+  --sun:#FFC93C;
+  --violet:#7B5CFF;
+  --ok:#0E9E5C;
+  --ok-soft:#DCF7E8;
+  --oops:#E4650F;
+  --oops-soft:#FFEBD9;
+  --shadow: 0 6px 0 var(--line);
+  --radius: 22px;
+  --border: 3px;
+  --pattern: 0.5;
+}
+html[data-theme="contrast"]{
+  --bg:#000000;
+  --bg-2:#000000;
+  --card:#0A0A0A;
+  --ink:#FFFFFF;
+  --muted:#EDEDED;
+  --line:#FFFFFF;
+  --pink:#FF8ED4;
+  --teal:#3EE8FF;
+  --sun:#FFE500;
+  --violet:#C0A6FF;
+  --ok:#54FF9F;
+  --ok-soft:#062B16;
+  --oops:#FFB000;
+  --oops-soft:#2E1E00;
+  --shadow: 0 6px 0 var(--line);
+  --border: 4px;
+  --pattern: 0;
+}
+html[data-theme="calm"]{
+  --bg:#EDF1EC;
+  --bg-2:#E6ECE6;
+  --card:#FCFDFC;
+  --ink:#2B322E;
+  --muted:#5C6660;
+  --line:#8E9A92;
+  --pink:#9A7A86;
+  --teal:#6E8F86;
+  --sun:#C7B27A;
+  --violet:#8482A0;
+  --ok:#4F7A5C;
+  --ok-soft:#E3EDE5;
+  --oops:#966A4A;
+  --oops-soft:#F0E7DF;
+  --shadow: 0 3px 0 var(--line);
+  --border: 2px;
+  --pattern: 0;
+}
+
+/* ============ ΓΡΑΜΜΑΤΟΣΕΙΡΕΣ (ρυθμιζόμενες) ============ */
+html{
+  --font-display:"Fredoka","Nunito",system-ui,sans-serif;
+  --font-body:"Nunito","Fredoka",system-ui,sans-serif;
+  --f-scale:1;
+  --track:0em;
+  --leading:1.6;
+}
+html[data-font="verdana"]{ --font-display:Verdana,Geneva,sans-serif; --font-body:Verdana,Geneva,sans-serif; }
+html[data-font="tahoma"]{ --font-display:Tahoma,"DejaVu Sans",sans-serif; --font-body:Tahoma,"DejaVu Sans",sans-serif; }
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+button,select,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(123,92,255,.25)}
+button{min-height:44px}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:calc(18px * var(--f-scale));
+  line-height:var(--leading);
+  letter-spacing:var(--track);
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,201,60,calc(0.35 * var(--pattern))) 0 14px, transparent 15px),
+    radial-gradient(circle at 88% 26%, rgba(255,93,143,calc(0.3 * var(--pattern))) 0 18px, transparent 19px),
+    radial-gradient(circle at 78% 78%, rgba(18,190,184,calc(0.3 * var(--pattern))) 0 22px, transparent 23px),
+    radial-gradient(circle at 20% 82%, rgba(123,92,255,calc(0.25 * var(--pattern))) 0 16px, transparent 17px),
+    linear-gradient(180deg, var(--bg), var(--bg-2));
+  background-attachment:fixed;
+  padding-bottom:60px;
+}
+h1,h2,h3,.btn,.opt,.eyebrow{font-family:var(--font-display)}
+:focus-visible{outline:4px solid var(--violet); outline-offset:3px; border-radius:8px}
+
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+
+/* ============ ΡΥΘΜΙΣΕΙΣ ============ */
+.toolbar{
+  position:sticky; top:0; z-index:30;
+  background:var(--card);
+  border-bottom:var(--border) solid var(--line);
+  padding:8px 0;
+}
+.toolbar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.brandmini{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:.95em}
+.btn{
+  cursor:pointer;
+  font-weight:700;
+  font-size:.92em;
+  color:var(--ink);
+  background:var(--card);
+  border:var(--border) solid var(--line);
+  border-radius:999px;
+  padding:8px 16px;
+  box-shadow:0 4px 0 var(--line);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--line)}
+.btn.sun{background:var(--sun)}
+.btn.teal{background:var(--teal)}
+.btn.pink{background:var(--pink)}
+html[data-theme="contrast"] .btn.sun,
+html[data-theme="contrast"] .btn.teal,
+html[data-theme="contrast"] .btn.pink{background:var(--card)}
+
+.panel{
+  display:none;
+  background:var(--card);
+  border:var(--border) solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+  margin:12px 0 0;
+}
+.panel.open{display:block}
+.panel h2{margin:0 0 10px;font-size:1.05em}
+.ctrl{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:10px 14px;align-items:center;margin:10px 0}
+.ctrl label{font-weight:700;font-size:.9em}
+.segmented{display:flex;flex-wrap:wrap;gap:8px}
+.segmented .btn[aria-pressed="true"]{background:var(--violet);color:#fff}
+html[data-theme="contrast"] .segmented .btn[aria-pressed="true"]{background:var(--sun);color:#000}
+input[type=range]{width:100%;accent-color:var(--violet);height:28px}
+.select{
+  width:100%;font-family:var(--font-body);font-size:.95em;font-weight:600;
+  color:var(--ink);background:var(--card);
+  border:var(--border) solid var(--line);border-radius:14px;padding:10px 12px
+}
+.note{font-size:.85em;color:var(--muted);margin:8px 0 0}
+.banner{
+  background:var(--sun);color:#1E2050;
+  border-bottom:var(--border) solid var(--line);
+  padding:12px 0;font-family:var(--font-display);font-weight:600;font-size:.9em
+}
+.banner .wrap{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.diag{
+  font-family:ui-monospace,"Courier New",monospace;font-size:.8em;
+  background:var(--bg);border:2px dashed var(--line);border-radius:12px;
+  padding:12px;margin-top:10px;white-space:pre-wrap;word-break:break-word;line-height:1.5
+}
+
+/* ============ ΗΡΩΑΣ ============ */
+header.hero{padding:26px 0 6px;text-align:center}
+.eyebrow{
+  display:inline-block;background:var(--sun);color:var(--ink);
+  border:var(--border) solid var(--line);border-radius:999px;
+  padding:4px 14px;font-weight:600;font-size:.8em;transform:rotate(-2deg)
+}
+html[data-theme="contrast"] .eyebrow{background:var(--card);color:var(--sun)}
+h1{font-size:clamp(1.9em,6vw,2.7em);margin:12px 0 6px;line-height:1.15}
+h1 .hl{color:var(--pink)}
+.sub{margin:0 auto;max-width:52ch;color:var(--muted)}
+
+/* Κουκουβάγια */
+.owl{width:120px;height:120px;display:block;margin:6px auto -6px}
+.owl .blink{transform-origin:center;animation:blink 5.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+
+/* ============ ΜΟΝΟΠΑΤΙ ΠΡΟΟΔΟΥ ============ */
+.trail{
+  display:flex;gap:6px;justify-content:center;flex-wrap:wrap;
+  background:var(--card);border:var(--border) solid var(--line);
+  border-radius:999px;padding:10px 14px;margin:18px auto 4px;width:fit-content;max-width:100%
+}
+.step{
+  width:22px;height:22px;border-radius:50%;
+  border:2px solid var(--line);background:transparent
+}
+.step.done{background:var(--teal)}
+.step.miss{background:var(--oops)}
+.step.now{background:var(--sun);transform:scale(1.25)}
+.trail .gap{width:10px}
+.count{text-align:center;color:var(--muted);font-size:.85em;margin:6px 0 0}
+
+/* ============ ΚΑΡΤΕΣ ============ */
+main{margin-top:18px}
+.card{
+  background:var(--card);
+  border:var(--border) solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:20px;
+  margin:18px 0;
+  animation:pop .45s cubic-bezier(.2,1.4,.5,1) both;
+}
+@keyframes pop{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
+.tag{
+  display:inline-block;font-family:var(--font-display);font-weight:600;
+  font-size:.75em;letter-spacing:.04em;text-transform:uppercase;
+  border:2px solid var(--line);border-radius:999px;padding:3px 12px;margin-bottom:10px
+}
+.tag.c1{background:var(--sun)} .tag.c2{background:var(--teal)}
+.tag.c3{background:var(--pink)} .tag.c4{background:var(--violet);color:#fff}
+html[data-theme="contrast"] .tag{background:transparent;color:var(--sun)}
+.q{font-family:var(--font-display);font-weight:600;font-size:1.15em;margin:0 0 4px}
+.sentence{font-size:1.15em;margin:10px 0 16px;padding:12px 14px;border-radius:14px;background:var(--bg);border:2px dashed var(--line)}
+.blank{color:var(--pink);font-weight:800;letter-spacing:.1em}
+.opts{display:grid;gap:10px}
+.opt{
+  cursor:pointer;text-align:right;
+  font-size:1.05em;font-weight:600;color:var(--ink);
+  background:var(--card);
+  border:var(--border) solid var(--line);border-radius:16px;
+  padding:14px 16px;box-shadow:0 4px 0 var(--line);
+  display:flex;align-items:center;gap:12px;
+  transition:transform .12s ease, box-shadow .12s ease, background .2s ease;
+}
+.opt .letter{
+  flex:0 0 auto;width:32px;height:32px;border-radius:50%;
+  border:2px solid var(--line);display:grid;place-items:center;
+  font-family:var(--font-display);background:var(--bg)
+}
+.opt:hover:not([disabled]){transform:translateY(2px);box-shadow:0 2px 0 var(--line);background:var(--bg)}
+.opt[disabled]{cursor:default;opacity:.75}
+.opt.correct{background:var(--ok-soft);border-color:var(--ok);opacity:1}
+.opt.correct .letter{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{background:var(--oops-soft);border-color:var(--oops);opacity:1}
+.opt.wrong .letter{background:var(--oops);color:#fff;border-color:var(--oops)}
+
+.feedback{margin-top:16px}
+.verdict{
+  font-family:var(--font-display);font-weight:700;font-size:1.05em;
+  border-radius:14px;padding:12px 14px;border:var(--border) solid var(--line)
+}
+.verdict.good{background:var(--ok-soft)}
+.verdict.bad{background:var(--oops-soft)}
+.rule{
+  margin-top:12px;padding:14px;border-radius:14px;
+  background:var(--bg);border-left:8px solid var(--violet)
+}
+.rule strong{display:block;font-family:var(--font-display);margin-bottom:4px}
+.rule .egs{font-size:.92em;color:var(--muted);margin-top:6px}
+.rowend{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+
+/* ============ ΤΕΛΟΣ ============ */
+.finish{text-align:center}
+.finish h2{font-size:clamp(1.6em,5vw,2.2em);margin:6px 0}
+.score{font-family:var(--font-display);font-size:1.2em;margin:6px 0 2px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.conf{position:absolute;width:12px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+
+footer{text-align:center;color:var(--muted);font-size:.8em;margin-top:26px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+@media (max-width:560px){
+  .ctrl{grid-template-columns:1fr}
+  .toolbar .wrap{justify-content:center}
+  .panel.open{max-height:66vh;overflow:auto;-webkit-overflow-scrolling:touch}
+  .card{padding:16px}
+  .opt{font-size:1em}
+}
+</style>
+</head>
+<body>
+
+<noscript>
+  <div style="background:#FFC93C;border-bottom:3px solid #1E2050;padding:16px;text-align:center;font-weight:700">
+    Το κουίζ χρειάζεται JavaScript. Άνοιξε το αρχείο με Chrome ή Safari (Κατέβασμα → Άνοιγμα με πρόγραμμα περιήγησης)
+    και όχι μέσα από προεπισκόπηση email ή Google Drive.
+  </div>
+</noscript>
+
+<div class="banner" id="frameBanner" hidden>
+  <div class="wrap">
+    <span>Το κουίζ τρέχει μέσα σε πλαίσιο προεπισκόπησης. Ο ήχος μπορεί να μη λειτουργεί εδώ.</span>
+    <button class="btn" id="openTab" type="button">↗ Άνοιξέ το σε δική του καρτέλα</button>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="brandmini">🦉 Ορθογραφικό ταξίδι</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn sun" id="themeBtn">🎨 Αντίθεση: Παιχνίδι</button>
+      <button class="btn teal" id="settingsBtn" aria-expanded="false" aria-controls="settings">🔤 Ρυθμίσεις κειμένου</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="panel" id="settings" aria-label="Ρυθμίσεις ανάγνωσης">
+      <h2>Φτιάξε το κείμενο όπως σε βολεύει</h2>
+
+      <div class="ctrl">
+        <label id="fontLbl">Γραμματοσειρά</label>
+        <div class="segmented" role="group" aria-labelledby="fontLbl">
+          <button class="btn" data-font="play" aria-pressed="true">Παιχνιδιάρικη</button>
+          <button class="btn" data-font="verdana" aria-pressed="false">Verdana</button>
+          <button class="btn" data-font="tahoma" aria-pressed="false">Tahoma</button>
+        </div>
+      </div>
+
+      <div class="ctrl">
+        <label for="sizeR">Μέγεθος γραμμάτων <span id="sizeV">100%</span></label>
+        <input id="sizeR" type="range" min="90" max="180" step="5" value="100">
+      </div>
+
+      <div class="ctrl">
+        <label for="trackR">Κενό ανάμεσα στα γράμματα <span id="trackV">0</span></label>
+        <input id="trackR" type="range" min="0" max="18" step="1" value="0">
+      </div>
+
+      <div class="ctrl">
+        <label for="leadR">Κενό ανάμεσα στις γραμμές <span id="leadV">1.6</span></label>
+        <input id="leadR" type="range" min="12" max="26" step="1" value="16">
+      </div>
+
+      <hr style="border:none;border-top:2px dashed var(--line);margin:16px 0">
+      <h2>Φωνή ανάγνωσης</h2>
+
+      <div class="ctrl">
+        <label for="voiceSel">Ελληνική φωνή</label>
+        <select id="voiceSel" class="select">
+          <option>Αναζήτηση φωνών…</option>
+        </select>
+      </div>
+
+      <div class="ctrl">
+        <label for="rateR">Ταχύτητα ομιλίας <span id="rateV">0.95×</span></label>
+        <input id="rateR" type="range" min="70" max="125" step="5" value="95">
+      </div>
+
+      <div class="rowend">
+        <button class="btn sun" id="testVoice" type="button">🔊 Δοκίμασε τη φωνή</button>
+        <button class="btn" id="diagBtn" type="button">🩺 Έλεγχος συσκευής</button>
+      </div>
+      <p class="note" id="voiceNote"></p>
+      <div class="diag" id="diagOut" hidden></div>
+
+      <div class="rowend">
+        <button class="btn pink" id="resetLook">Επαναφορά</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <svg class="owl" id="owl" viewBox="0 0 120 120" role="img" aria-label="Η κουκουβάγια Σοφούλα, η βοηθός σου">
+      <ellipse cx="60" cy="105" rx="34" ry="7" fill="var(--line)" opacity=".18"/>
+      <path d="M22 58c0-24 17-42 38-42s38 18 38 42-17 44-38 44S22 82 22 58z" fill="var(--sun)" stroke="var(--line)" stroke-width="4"/>
+      <path d="M22 46c0-10 3-19 8-26 6 3 11 9 13 16z" fill="var(--pink)" stroke="var(--line)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M98 46c0-10-3-19-8-26-6 3-11 9-13 16z" fill="var(--pink)" stroke="var(--line)" stroke-width="4" stroke-linejoin="round"/>
+      <g class="blink">
+        <circle cx="45" cy="55" r="15" fill="#fff" stroke="var(--line)" stroke-width="4"/>
+        <circle cx="75" cy="55" r="15" fill="#fff" stroke="var(--line)" stroke-width="4"/>
+        <circle id="pupilL" cx="45" cy="55" r="6" fill="var(--line)"/>
+        <circle id="pupilR" cx="75" cy="55" r="6" fill="var(--line)"/>
+      </g>
+      <path d="M60 66l-7 8h14z" fill="var(--oops)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+      <path id="owlMouth" d="M52 84q8 6 16 0" fill="none" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M48 100l-4 10M72 100l4 10" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <span class="eyebrow">Γλώσσα · Ορθογραφία · Δημοτικό</span>
+    <h1>Το ταξίδι των <span class="hl">καταλήξεων</span></h1>
+    <p class="sub">Δώσε την απάντησή σου και θα εμφανιστεί η επόμενη ερώτηση. Σε κάθε βήμα θα μαθαίνεις και τον κανόνα!</p>
+
+    <div class="trail" id="trail" aria-hidden="true"></div>
+    <p class="count" id="count">Ερώτηση 1 από 12</p>
+  </header>
+
+  <main id="quiz" aria-live="polite"></main>
+
+  <footer>Φτιαγμένο με τις αρχές του Καθολικού Σχεδιασμού για τη Μάθηση (UDL): ακούω, βλέπω, ρυθμίζω.</footer>
+</div>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<p class="sr" id="live" role="status" aria-live="polite"></p>
+
+<script>
+/* ===================== ΕΡΩΤΗΣΕΙΣ ===================== */
+const QUESTIONS = [
+  {
+    cat:"Ρήματα", tone:"c1",
+    q:"Ποια γραφή είναι η σωστή;",
+    s:["Ο Άρης ", " με το τρένο στη Θεσσαλονίκη."],
+    options:[
+      {t:"ταξιδεύει", ok:true,  fb:"Μπράβο! Το ρήμα κρατά το -ευ- και το τρίτο πρόσωπο τελειώνει σε -ει."},
+      {t:"ταξιδεύη", ok:false, fb:"Το -ευ- είναι σωστό, όμως το τρίτο πρόσωπο δεν παίρνει ποτέ -η."},
+      {t:"ταξιδέβει", ok:false, fb:"Ακούγεται «β», αλλά γράφεται -ευ-, όπως στα χορεύω, μαγειρεύω."}
+    ],
+    rule:{h:"Καταλήξεις ρημάτων στον ενεστώτα",
+      b:"Ενεργητική φωνή: εγώ παίζ<b>ω</b>, εσύ παίζ<b>εις</b>, αυτός/αυτή παίζ<b>ει</b>. Τα ρήματα σε -εύω γράφονται πάντα με -ευ-.",
+      e:"π.χ. χορεύω – χορεύεις – χορεύει, μαγειρεύω, ταξιδεύω"}
+  },
+  {
+    cat:"Ρήματα", tone:"c1",
+    q:"Διάλεξε τη σωστή κατάληξη.",
+    s:["Η Μυρτώ ", " το δωμάτιό της κάθε Σάββατο."],
+    options:[
+      {t:"καθαρίζει", ok:true,  fb:"Σωστά! Τα ρήματα σε -ίζω θέλουν γιώτα, και το τρίτο πρόσωπο -ει."},
+      {t:"καθαρήζει", ok:false, fb:"Η κατάληξη -ίζω γράφεται με γιώτα (ι), όχι με ήτα."},
+      {t:"καθαρίζη", ok:false, fb:"Το γιώτα είναι σωστό, αλλά το τρίτο πρόσωπο τελειώνει σε -ει."}
+    ],
+    rule:{h:"Τα ρήματα σε -ίζω",
+      b:"Τα ρήματα που τελειώνουν σε <b>-ίζω</b> γράφονται με <b>ι</b>. Στο β' πρόσωπο παίρνουν <b>-εις</b> και στο γ' πρόσωπο <b>-ει</b>.",
+      e:"π.χ. ποτίζω, χτενίζω, σφυρίζω, γνωρίζω, καθαρίζω"}
+  },
+  {
+    cat:"Ρήματα · εξαίρεση", tone:"c1",
+    q:"Πρόσεξε! Εδώ κρύβεται μια εξαίρεση.",
+    s:["Μου ", " το μολύβι σου;"],
+    options:[
+      {t:"δανείζεις", ok:true,  fb:"Έξοχα! Το δανείζω είναι εξαίρεση και γράφεται με -ει-."},
+      {t:"δανίζεις", ok:false, fb:"Τα περισσότερα ρήματα σε -ίζω θέλουν ι, το δανείζω όμως είναι εξαίρεση και θέλει -ει-."},
+      {t:"δανείζης", ok:false, fb:"Το -ει- είναι σωστό, αλλά το β' πρόσωπο γράφεται -εις."}
+    ],
+    rule:{h:"Οι εξαιρέσεις των ρημάτων σε -ίζω",
+      b:"Γράφονται <b>χωρίς</b> απλό γιώτα: δαν<b>εί</b>ζω, αθρ<b>οί</b>ζω, δακρ<b>ύ</b>ζω, κατακλ<b>ύ</b>ζω, αναβλ<b>ύ</b>ζω, γογγ<b>ύ</b>ζω, σφ<b>ύ</b>ζω.",
+      e:"Θυμήσου: «Δανείζω και αθροίζω, δεν τα γράφω με απλό ι.»"}
+  },
+  {
+    cat:"Ουδέτερα · εξαίρεση", tone:"c2",
+    q:"Πώς γράφεται η λέξη;",
+    s:["Κάθε ", " διαβάζω ένα παραμύθι."],
+    options:[
+      {t:"βράδυ", ok:true,  fb:"Μπράβο! Το βράδυ είναι μία από τις έξι εξαιρέσεις με -υ."},
+      {t:"βράδι", ok:false, fb:"Τα ουδέτερα σε -ι θέλουν γιώτα, όμως το βράδυ είναι εξαίρεση και θέλει -υ."},
+      {t:"βράδη", ok:false, fb:"Το -η δεν χρησιμοποιείται σε ουδέτερα του ενικού αυτού του είδους."}
+    ],
+    rule:{h:"Ουδέτερα σε -ι και οι εξαιρέσεις τους",
+      b:"Τα ουδέτερα ουσιαστικά γράφονται με <b>-ι</b> (παιδί, σπίτι, τραπέζι). <b>Εξαιρούνται</b> και γράφονται με <b>-υ</b>: το βράδ<b>υ</b>, το δίχτ<b>υ</b>, το στάχ<b>υ</b>, το δάκρ<b>υ</b>, το δόρ<b>υ</b>, το οξ<b>ύ</b>.",
+      e:"Έξι λέξεις μόνο — μάθε τες απ' έξω!"}
+  },
+  {
+    cat:"Ουδέτερα · εξαίρεση", tone:"c2",
+    q:"Ποια γραφή είναι η σωστή;",
+    s:["Ένα ", " κύλησε στο μάγουλό της."],
+    options:[
+      {t:"δάκρυ", ok:true,  fb:"Σωστά! Ανήκει στις έξι εξαιρέσεις με -υ."},
+      {t:"δάκρι", ok:false, fb:"Ο γενικός κανόνας λέει -ι, αλλά το δάκρυ είναι εξαίρεση."},
+      {t:"δάκρη", ok:false, fb:"Το -η δεν ταιριάζει· η λέξη γράφεται με -υ."}
+    ],
+    rule:{h:"Οι έξι εξαιρέσεις με -υ",
+      b:"το βράδ<b>υ</b> · το δίχτ<b>υ</b> · το στάχ<b>υ</b> · το δάκρ<b>υ</b> · το δόρ<b>υ</b> · το οξ<b>ύ</b>",
+      e:"Όλα τα υπόλοιπα ουδέτερα αυτής της ομάδας θέλουν -ι."}
+  },
+  {
+    cat:"Ουδέτερα · κανόνας", tone:"c2",
+    q:"Εξαίρεση ή κανόνας; Διάλεξε σωστά.",
+    s:["Βάλε τα πιάτα στο ", "."],
+    options:[
+      {t:"τραπέζι", ok:true,  fb:"Ναι! Δεν είναι εξαίρεση, άρα ακολουθεί τον κανόνα με -ι."},
+      {t:"τραπέζυ", ok:false, fb:"Με -υ γράφονται μόνο οι έξι εξαιρέσεις (βράδυ, δίχτυ, στάχυ, δάκρυ, δόρυ, οξύ)."},
+      {t:"τραπέζη", ok:false, fb:"Το -η το συναντάμε στον πληθυντικό των ουδετέρων σε -ος, όχι εδώ."}
+    ],
+    rule:{h:"Ο κανόνας πρώτα!",
+      b:"Τα ουδέτερα σε -ι γράφονται με <b>-ι</b>. Μόνο έξι λέξεις ξεφεύγουν από τον κανόνα.",
+      e:"π.χ. παιδί, ψωμί, σπίτι, τραπέζι, χαρτί, κουτί"}
+  },
+  {
+    cat:"Πληθυντικός", tone:"c3",
+    q:"Βάλε τη λέξη στον πληθυντικό: ο δρόμος → οι …",
+    s:["Οι ", " της γειτονιάς είναι στενοί."],
+    options:[
+      {t:"δρόμοι", ok:true,  fb:"Μπράβο! Αρσενικά σε -ος κάνουν στον πληθυντικό -οι."},
+      {t:"δρόμι", ok:false, fb:"Η κατάληξη του πληθυντικού είναι -οι, με όμικρον και γιώτα μαζί."},
+      {t:"δρόμη", ok:false, fb:"Το -η δεν είναι κατάληξη πληθυντικού για αρσενικά."}
+    ],
+    rule:{h:"Αρσενικά σε -ος στον πληθυντικό",
+      b:"ο δρόμ<b>ος</b> → οι δρόμ<b>οι</b>. Η κατάληξη γράφεται πάντα <b>-οι</b>.",
+      e:"π.χ. ο κήπος → οι κήποι, ο άνθρωπος → οι άνθρωποι, ο ουρανός → οι ουρανοί"}
+  },
+  {
+    cat:"Πληθυντικός", tone:"c3",
+    q:"Βάλε τη λέξη στον πληθυντικό: η γάτα → οι …",
+    s:["Οι ", " κοιμούνται στον ήλιο."],
+    options:[
+      {t:"γάτες", ok:true,  fb:"Σωστά! Τα θηλυκά κάνουν στον πληθυντικό -ες."},
+      {t:"γάταις", ok:false, fb:"Το -αις είναι παλιά γραφή· σήμερα γράφουμε -ες."},
+      {t:"γάτης", ok:false, fb:"Το -ης είναι κατάληξη ενικού (η γάτης δεν υπάρχει)."}
+    ],
+    rule:{h:"Θηλυκά στον πληθυντικό",
+      b:"Τα θηλυκά σε -α και -η κάνουν στον πληθυντικό <b>-ες</b>.",
+      e:"π.χ. η θάλασσα → οι θάλασσες, η νίκη → οι νίκες, η γιαγιά → οι γιαγιάδες"}
+  },
+  {
+    cat:"Πληθυντικός", tone:"c3",
+    q:"Βάλε τη λέξη στον πληθυντικό: ο μαθητής → οι …",
+    s:["Οι ", " μπήκαν στην τάξη."],
+    options:[
+      {t:"μαθητές", ok:true,  fb:"Ναι! Τα αρσενικά σε -ης και -ας κάνουν -ες."},
+      {t:"μαθηταί", ok:false, fb:"Το -αι είναι αρχαία κατάληξη· στη νέα ελληνική γράφουμε -ες."},
+      {t:"μαθητοί", ok:false, fb:"Το -οι το παίρνουν τα αρσενικά σε -ος (ο δρόμος → οι δρόμοι)."}
+    ],
+    rule:{h:"Αρσενικά σε -ης / -ας στον πληθυντικό",
+      b:"ο μαθητ<b>ής</b> → οι μαθητ<b>ές</b> · ο ναύτ<b>ης</b> → οι ναύτ<b>ες</b> · ο ταμί<b>ας</b> → οι ταμί<b>ες</b>",
+      e:"Πρόσεξε: -ος → -οι, αλλά -ης/-ας → -ες."}
+  },
+  {
+    cat:"Ουδέτερα σε -ος", tone:"c4",
+    q:"Βάλε τη λέξη στον πληθυντικό: το δάσος → τα …",
+    s:["Τα ", " της Ελλάδας είναι πανέμορφα."],
+    options:[
+      {t:"δάση", ok:true,  fb:"Τέλεια! Τα ουδέτερα σε -ος κάνουν στον πληθυντικό -η."},
+      {t:"δάσοι", ok:false, fb:"Το -οι το παίρνουν τα αρσενικά σε -ος, όχι τα ουδέτερα."},
+      {t:"δάσα", ok:false, fb:"Το -α το παίρνουν άλλα ουδέτερα (τα βουνά, τα παιδιά), όχι αυτά σε -ος."}
+    ],
+    rule:{h:"Ουδέτερα σε -ος στον πληθυντικό",
+      b:"το δάσ<b>ος</b> → τα δάσ<b>η</b>, των δασ<b>ών</b>. Η κατάληξη του πληθυντικού γράφεται με <b>-η</b>.",
+      e:"π.χ. το μέρος → τα μέρη, το άνθος → τα άνθη, το έδαφος → τα εδάφη"}
+  },
+  {
+    cat:"Ουδέτερα σε -ος", tone:"c4",
+    q:"Βάλε τη λέξη στον πληθυντικό: το λάθος → τα …",
+    s:["Διόρθωσα όλα τα ", " μου."],
+    options:[
+      {t:"λάθη", ok:true,  fb:"Μπράβο! Ουδέτερο σε -ος, άρα πληθυντικός με -η."},
+      {t:"λάθια", ok:false, fb:"Το -ια το παίρνουν άλλα ουδέτερα (τα τραπέζια), όχι αυτά σε -ος."},
+      {t:"λάθοι", ok:false, fb:"Το -οι ανήκει στα αρσενικά σε -ος."}
+    ],
+    rule:{h:"Θυμήσου το ζευγάρι",
+      b:"Ενικός σε <b>-ος</b> (ουδέτερο) → πληθυντικός σε <b>-η</b>.",
+      e:"το πάθος → τα πάθη, το βάρος → τα βάρη, το κράτος → τα κράτη"}
+  },
+  {
+    cat:"Ουδέτερα σε -ος", tone:"c4",
+    q:"Τελευταία! Βάλε τη λέξη στον πληθυντικό: το μέγεθος → τα …",
+    s:["Τα ", " των παπουτσιών διαφέρουν."],
+    options:[
+      {t:"μεγέθη", ok:true,  fb:"Τέλειο τέλος! Και πρόσεξε: ο τόνος μετακινήθηκε στο -γέ-."},
+      {t:"μεγέθει", ok:false, fb:"Το -ει είναι κατάληξη ρήματος, όχι ουσιαστικού."},
+      {t:"μέγεθα", ok:false, fb:"Η κατάληξη είναι -η και ο τόνος αλλάζει θέση: μεγέθη."}
+    ],
+    rule:{h:"Ουδέτερα σε -ος: κατάληξη και τόνος",
+      b:"το μέγεθ<b>ος</b> → τα μεγέθ<b>η</b>. Στον πληθυντικό γράφουμε <b>-η</b> και συχνά ο τόνος κατεβαίνει.",
+      e:"το έδαφος → τα εδάφη, το μέγεθος → τα μεγέθη, το άνθος → τα άνθη"}
+  }
+];
+
+/* ===================== ΚΑΤΑΣΤΑΣΗ ===================== */
+const quiz = document.getElementById('quiz');
+const trail = document.getElementById('trail');
+const countEl = document.getElementById('count');
+const live = document.getElementById('live');
+const LETTERS = ['Α','Β','Γ','Δ'];
+let idx = 0, score = 0, results = [];
+
+/* -------- Μονοπάτι προόδου -------- */
+function drawTrail(){
+  trail.innerHTML = '';
+  QUESTIONS.forEach((q,i)=>{
+    if(i>0 && QUESTIONS[i-1].cat.split(' ')[0] !== q.cat.split(' ')[0]){
+      const g=document.createElement('span'); g.className='gap'; trail.appendChild(g);
+    }
+    const d=document.createElement('span');
+    d.className='step' + (results[i]===true?' done':results[i]===false?' miss':i===idx?' now':'');
+    trail.appendChild(d);
+  });
+  countEl.textContent = idx < QUESTIONS.length ? `Ερώτηση ${idx+1} από ${QUESTIONS.length}` : `Τέλος! ${QUESTIONS.length} από ${QUESTIONS.length}`;
+}
+
+/* -------- Κουκουβάγια -------- */
+function owlMood(mood){
+  const m = document.getElementById('owlMouth');
+  if(mood==='good') m.setAttribute('d','M50 82q10 12 20 0');
+  else if(mood==='bad') m.setAttribute('d','M50 88q10 -10 20 0');
+  else m.setAttribute('d','M52 84q8 6 16 0');
+}
+
+/* ===================== ΕΚΦΩΝΗΣΗ (Text-to-Speech) =====================
+   Στόχος: όσο πιο φυσική ελληνική φωνή γίνεται, σε κινητό ΚΑΙ σε υπολογιστή.
+   - διαλέγει αυτόματα τη φωνή με την καλύτερη ποιότητα (neural/natural/online)
+   - «ξεκλειδώνει» τη φωνή σε iOS/Android με το πρώτο άγγιγμα
+   - σπάει το κείμενο σε φράσεις: φυσικές παύσεις + αποφυγή του ορίου των 15"
+   - καθαρίζει σύμβολα/συντομογραφίες ώστε να διαβάζονται σαν ομιλία        */
+const TTS = (function(){
+  const synth = window.speechSynthesis;
+  const supported = !!synth;
+  let voices = [], voice = null, rate = 0.95, activeBtn = null, chunks = [], stopped = true, keepAlive = null;
+
+  const lc = s => (s||'').toLowerCase();
+  const isGreek = v => /^el/i.test((v.lang||'').replace('_','-'));
+
+  /* Βαθμολογία ποιότητας: οι νευρωνικές/online φωνές ακούγονται πιο φυσικές */
+  function quality(v){
+    const n = lc(v.name), s0 = 0;
+    let s = s0;
+    if(/natural|neural|premium|enhanced|online|wavenet/.test(n)) s += 80;
+    if(/nefeli|stefanos|melina|google/.test(n))                  s += 45;
+    if(v.localService === false)                                 s += 25;
+    if(/compact|eloquence|espeak|pico/.test(n))                  s -= 60;
+    if(v.default)                                                s += 5;
+    return s;
+  }
+
+  function refresh(){
+    if(!supported) return [];
+    voices = synth.getVoices().filter(isGreek).sort((a,b)=>quality(b)-quality(a));
+    if(!voice || !voices.includes(voice)) voice = voices[0] || null;
+    return voices;
+  }
+
+  /* Οι φωνές φορτώνουν ασύγχρονα (Android/Chrome): κάνουμε επίμονη αναζήτηση */
+  function whenReady(cb){
+    if(!supported){ cb([]); return; }
+    let tries = 0;
+    (function poll(){
+      const list = refresh();
+      if(list.length || tries++ > 24) cb(list);
+      else setTimeout(poll, 250);
+    })();
+    synth.addEventListener && synth.addEventListener('voiceschanged', ()=> cb(refresh()));
+  }
+
+  /* iOS/Safari & Android: η πρώτη εκφώνηση πρέπει να γεννηθεί από χειρονομία */
+  let unlocked = false;
+  function unlock(){
+    if(unlocked || !supported) return;
+    unlocked = true;
+    const u = new SpeechSynthesisUtterance(' ');
+    u.volume = 0; u.lang = 'el-GR';
+    try{ synth.speak(u); }catch(e){}
+  }
+  ['pointerdown','touchstart','keydown'].forEach(ev =>
+    document.addEventListener(ev, unlock, {once:true, passive:true}));
+
+  /* Από γραπτό κείμενο σε κείμενο που ακούγεται σωστά */
+  function humanize(t){
+    return (t||'')
+      .replace(/[→➜]/g, ' γίνεται ')
+      .replace(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{21FF}\u{2600}-\u{27BF}\u{FE0F}]/gu,' ')
+      .replace(/_{2,}/g, ' … ')
+      .replace(/π\s*\.\s*χ\s*\./gi, 'για παράδειγμα')
+      .replace(/κ\s*\.\s*λπ\s*\./gi, 'και τα λοιπά')
+      .replace(/κ\s*\.\s*ά\s*\./gi, 'και άλλα')
+      .replace(/(^|\s)α'\s/g, '$1πρώτο ')
+      .replace(/(^|\s)β'\s/g, '$1δεύτερο ')
+      .replace(/(^|\s)γ'\s/g, '$1τρίτο ')
+      .replace(/(\d+)\s*\/\s*(\d+)/g, '$1 από $2')
+      .replace(/(^|[\s(«"])-(?=[α-ωΑ-Ωά-ώϊϋΐΰ])/g, '$1')
+      .replace(/-(?=[\s.,;!?…]|$)/g, '')   // «-ίζω» → «ίζω»
+      .replace(/[·•]/g, ', ')
+      .replace(/\s*\.\.\.\s*/g, ' … ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
+  /* Σπάσιμο σε μικρές φράσεις: πιο φυσικός ρυθμός & σταθερότητα σε Chrome */
+  function split(text){
+    /* χωρίς lookbehind, για να δουλεύει και σε παλιότερα iPhone/iPad */
+    const parts = [];
+    let cur = '';
+    for(const ch of text){
+      cur += ch;
+      if('.;!?…:'.indexOf(ch) > -1){ parts.push(cur); cur = ''; }
+    }
+    if(cur.trim()) parts.push(cur);
+    const out = [];
+    parts.forEach(p=>{
+      p = p.trim();
+      if(!p || !/[\u0370-\u03FF\u1F00-\u1FFFa-zA-Z0-9]/.test(p)) return;
+      if(p.length <= 170){ out.push(p); return; }
+      let buf = '';
+      p.split(/\s+/).forEach(w=>{
+        if((buf + ' ' + w).length > 170){ out.push(buf); buf = w; }
+        else buf = buf ? buf + ' ' + w : w;
+      });
+      if(buf) out.push(buf);
+    });
+    return out;
+  }
+
+  function label(btn, speaking){
+    if(!btn) return;
+    if(speaking){
+      if(!btn.dataset.idle) btn.dataset.idle = btn.textContent;
+      btn.textContent = '⏹ Σταμάτα την ανάγνωση';
+    }else if(btn.dataset.idle){
+      btn.textContent = btn.dataset.idle;
+    }
+  }
+
+  function stop(){
+    stopped = true; chunks = [];
+    clearInterval(keepAlive); keepAlive = null;
+    if(supported && (synth.speaking || synth.pending)) synth.cancel();
+    document.querySelectorAll('[data-idle]').forEach(b=>{ b.textContent = b.dataset.idle; });
+    activeBtn = null;
+  }
+
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+
+  function speak(text, btn){
+    if(!supported){
+      live.textContent = 'Η συσκευή σου δεν υποστηρίζει ανάγνωση φωνής.';
+      if(btn) btn.textContent = '🔇 Ο ήχος δεν είναι διαθέσιμος εδώ';
+      return;
+    }
+    const same = (!stopped && btn && btn === activeBtn);
+    stop();
+    if(same) return;
+    unlock();
+
+    const list = split(humanize(text));
+    if(!list.length) return;
+    stopped = false; activeBtn = btn || null;
+    label(btn, true);
+
+    /* ΟΛΕΣ οι φράσεις μπαίνουν στην ουρά ΤΩΡΑ, μέσα στο ίδιο άγγιγμα του χρήστη.
+       Σε iOS/Android η εκφώνηση με καθυστέρηση (setTimeout) μπλοκάρεται. */
+    list.forEach((c, i)=>{
+      const u = new SpeechSynthesisUtterance(c);
+      u.lang = (voice && voice.lang) || 'el-GR';
+      if(voice) u.voice = voice;
+      u.rate = rate; u.pitch = 1; u.volume = 1;
+      if(i === list.length - 1){
+        u.onend = ()=>{ stopped = true; label(btn, false); activeBtn = null;
+                        clearInterval(keepAlive); keepAlive = null; };
+      }
+      try{ synth.speak(u); }catch(e){}
+    });
+
+    /* Μόνο σε υπολογιστή: κρατά ζωντανή τη σύνθεση του Chrome σε μεγάλα κείμενα.
+       Σε κινητά το αποφεύγουμε, γιατί εκεί προκαλεί επανάληψη φράσεων. */
+    if(!isMobile){
+      keepAlive = setInterval(()=>{
+        if(!synth.speaking){ clearInterval(keepAlive); keepAlive = null; return; }
+        synth.pause(); synth.resume();
+      }, 9000);
+    }
+  }
+
+  return {
+    supported, speak, stop, whenReady, refresh,
+    list: ()=> voices,
+    setVoice: v => { voice = v; },
+    getVoice: ()=> voice,
+    setRate: r => { rate = r; }
+  };
+})();
+
+function stopSpeech(){ TTS.stop(); }
+function speak(text, btn){ TTS.speak(text, btn); }
+
+/* ===================== ΕΜΦΑΝΙΣΗ ΕΡΩΤΗΣΗΣ ===================== */
+function renderQuestion(i){
+  const q = QUESTIONS[i];
+  const card = document.createElement('section');
+  card.className = 'card';
+  card.setAttribute('aria-label', `Ερώτηση ${i+1}`);
+
+  const sentenceHTML = `${q.s[0]}<span class="blank">______</span>${q.s[1]}`;
+  card.innerHTML = `
+    <span class="tag ${q.tone}">${q.cat} · ${i+1}/${QUESTIONS.length}</span>
+    <h2 class="q" tabindex="-1">${q.q}</h2>
+    <p class="sentence">${sentenceHTML}</p>
+    <button class="btn sun speak-btn" type="button">🔊 Άκου την ερώτηση</button>
+    <div class="opts" role="group" aria-label="Επιλογές απάντησης" style="margin-top:14px"></div>
+    <div class="feedback" hidden></div>
+  `;
+
+  const optsBox = card.querySelector('.opts');
+  const fb = card.querySelector('.feedback');
+
+  q.options.forEach((o, k)=>{
+    const b = document.createElement('button');
+    b.className = 'opt'; b.type = 'button';
+    b.innerHTML = `<span class="letter" aria-hidden="true">${LETTERS[k]}</span><span>${o.t}</span>`;
+    b.addEventListener('click', ()=> answer(i, k, card, optsBox, fb));
+    optsBox.appendChild(b);
+  });
+
+  const spoken = `${q.q}. ${q.s[0]} ... ${q.s[1]} . ` +
+    q.options.map((o,k)=>`Επιλογή ${LETTERS[k]}: ${o.t}.`).join(' ');
+  card.querySelector('.speak-btn').addEventListener('click', (e)=> speak(spoken, e.currentTarget));
+
+  quiz.appendChild(card);
+  drawTrail();
+  requestAnimationFrame(()=>{
+    card.scrollIntoView({behavior:'smooth', block:'center'});
+    card.querySelector('.q').focus({preventScroll:true});
+  });
+}
+
+/* ===================== ΑΠΑΝΤΗΣΗ ===================== */
+function answer(i, k, card, optsBox, fb){
+  const q = QUESTIONS[i];
+  const chosen = q.options[k];
+  const correctIdx = q.options.findIndex(o=>o.ok);
+  stopSpeech();
+
+  [...optsBox.children].forEach((btn, n)=>{
+    btn.disabled = true;
+    if(n === correctIdx) btn.classList.add('correct');
+    if(n === k && !chosen.ok) btn.classList.add('wrong');
+  });
+
+  results[i] = !!chosen.ok;
+  if(chosen.ok) score++;
+  owlMood(chosen.ok ? 'good' : 'bad');
+
+  const rule = q.rule;
+  fb.innerHTML = `
+    <p class="verdict ${chosen.ok?'good':'bad'}">
+      ${chosen.ok ? '✅ Σωστά! ' : '💡 Σχεδόν! Η σωστή απάντηση είναι «' + q.options[correctIdx].t + '». '}
+      ${chosen.fb}
+    </p>
+    <div class="rule">
+      <strong>📘 Ο κανόνας</strong>
+      <span>${rule.b}</span>
+      <p class="egs">${rule.e}</p>
+    </div>
+    <div class="rowend">
+      <button class="btn teal fb-speak" type="button">🔊 Άκου την ανατροφοδότηση</button>
+      <button class="btn pink next" type="button">${i === QUESTIONS.length-1 ? 'Δες το αποτέλεσμα ✨' : 'Επόμενη ερώτηση →'}</button>
+    </div>
+  `;
+  fb.hidden = false;
+
+  const plain = fb.querySelector('.verdict').textContent + ' Ο κανόνας: ' +
+                fb.querySelector('.rule span').textContent + ' ' + rule.e;
+  fb.querySelector('.fb-speak').addEventListener('click', (e)=> speak(plain, e.currentTarget));
+  fb.querySelector('.next').addEventListener('click', ()=>{
+    fb.querySelector('.next').disabled = true;
+    owlMood('idle');
+    idx++;
+    if(idx < QUESTIONS.length) renderQuestion(idx); else finish();
+  });
+
+  live.textContent = chosen.ok ? 'Σωστή απάντηση.' : 'Λάθος απάντηση. Δες τον κανόνα.';
+  drawTrail();
+  requestAnimationFrame(()=> fb.scrollIntoView({behavior:'smooth', block:'nearest'}));
+}
+
+/* ===================== ΤΕΛΟΣ ===================== */
+function finish(){
+  drawTrail();
+  owlMood('good');
+  const card = document.createElement('section');
+  card.className = 'card finish';
+  card.innerHTML = `
+    <div style="font-size:2.6em;line-height:1">🎉🦉🎉</div>
+    <h2 tabindex="-1">Συγχαρητήρια, τα κατάφερες!</h2>
+    <p class="score">Απάντησες σωστά σε ${score} από ${QUESTIONS.length} ερωτήσεις.</p>
+    <p style="color:var(--muted)">Έμαθες καταλήξεις ρημάτων, ουδέτερα με εξαιρέσεις, πληθυντικό αρσενικών &amp; θηλυκών και ουδέτερα σε -ος.</p>
+    <div class="rowend" style="justify-content:center">
+      <button class="btn sun" type="button" id="speakEnd">🔊 Άκου το μήνυμα</button>
+      <button class="btn teal" type="button" id="again">🔁 Παίξε ξανά</button>
+    </div>
+  `;
+  quiz.appendChild(card);
+  card.querySelector('h2').focus({preventScroll:true});
+  card.scrollIntoView({behavior:'smooth', block:'center'});
+  live.textContent = 'Συγχαρητήρια, τα κατάφερες!';
+  card.querySelector('#speakEnd').addEventListener('click', (e)=>
+    speak(`Συγχαρητήρια, τα κατάφερες! Απάντησες σωστά σε ${score} από ${QUESTIONS.length} ερωτήσεις.`, e.currentTarget));
+  card.querySelector('#again').addEventListener('click', ()=>{
+    stopSpeech(); quiz.innerHTML=''; idx=0; score=0; results=[]; owlMood('idle'); renderQuestion(0);
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  confetti();
+}
+
+function confetti(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.getElementById('confetti');
+  const colors = ['var(--pink)','var(--teal)','var(--sun)','var(--violet)'];
+  for(let i=0;i<70;i++){
+    const c = document.createElement('span');
+    c.className='conf';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.top = (-10 - Math.random()*30) + 'vh';
+    c.style.background = colors[i%colors.length];
+    c.style.animationDuration = (2.4 + Math.random()*2.2) + 's';
+    c.style.animationDelay = (Math.random()*0.9) + 's';
+    box.appendChild(c);
+    setTimeout(()=>c.remove(), 6000);
+  }
+}
+
+/* ===================== ΡΥΘΜΙΣΕΙΣ UDL ===================== */
+const root = document.documentElement;
+const themes = [['play','Παιχνίδι'],['contrast','Υψηλή αντίθεση'],['calm','Ήρεμα χρώματα']];
+let t = 0;
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', ()=>{
+  t = (t+1) % themes.length;
+  root.setAttribute('data-theme', themes[t][0]);
+  themeBtn.textContent = '🎨 Αντίθεση: ' + themes[t][1];
+  live.textContent = 'Άλλαξε η αντίθεση σε: ' + themes[t][1];
+});
+
+const settingsBtn = document.getElementById('settingsBtn');
+const settings = document.getElementById('settings');
+settingsBtn.addEventListener('click', ()=>{
+  const open = settings.classList.toggle('open');
+  settingsBtn.setAttribute('aria-expanded', open);
+});
+
+document.querySelectorAll('[data-font]').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-font]').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    root.setAttribute('data-font', b.dataset.font);
+  });
+});
+
+const sizeR=document.getElementById('sizeR'), sizeV=document.getElementById('sizeV');
+const trackR=document.getElementById('trackR'), trackV=document.getElementById('trackV');
+const leadR=document.getElementById('leadR'), leadV=document.getElementById('leadV');
+
+sizeR.addEventListener('input', ()=>{ root.style.setProperty('--f-scale', sizeR.value/100); sizeV.textContent = sizeR.value+'%'; });
+trackR.addEventListener('input', ()=>{ root.style.setProperty('--track', (trackR.value/100)+'em'); trackV.textContent = (trackR.value/100).toFixed(2)+'em'; });
+leadR.addEventListener('input', ()=>{ root.style.setProperty('--leading', leadR.value/10); leadV.textContent = (leadR.value/10).toFixed(1); });
+
+/* ---- Εντοπισμός πλαισίου προεπισκόπησης (Drive, email, in-app viewer) ---- */
+let framed = false;
+try{ framed = (window.self !== window.top); }catch(e){ framed = true; }
+if(framed){
+  const b = document.getElementById('frameBanner');
+  b.hidden = false;
+  document.getElementById('openTab').addEventListener('click', ()=>{
+    try{ window.open(location.href, '_blank'); }catch(e){}
+  });
+}
+
+/* ---- Διαγνωστικός έλεγχος συσκευής ---- */
+document.getElementById('diagBtn').addEventListener('click', ()=>{
+  const out = document.getElementById('diagOut');
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  const el = vs.filter(v=>/^el/i.test((v.lang||'').replace('_','-')));
+  const lines = [
+    'JavaScript: ✅ τρέχει',
+    'Μηχανή φωνής: ' + (window.speechSynthesis ? '✅ υπάρχει' : '❌ δεν υπάρχει'),
+    'Φωνές συνολικά: ' + vs.length,
+    'Ελληνικές φωνές: ' + (el.length ? el.map(v=>v.name).join(', ') : '❌ καμία'),
+    'Μέσα σε πλαίσιο: ' + (framed ? '⚠️ ναι (μπορεί να μπλοκάρει τον ήχο)' : '✅ όχι'),
+    'Πρωτόκολλο: ' + location.protocol,
+    'Συσκευή: ' + navigator.userAgent
+  ];
+  out.textContent = lines.join('\n');
+  out.hidden = false;
+});
+
+/* ---- Επιλογή φωνής & ταχύτητας ---- */
+const voiceSel = document.getElementById('voiceSel');
+const voiceNote = document.getElementById('voiceNote');
+const rateR = document.getElementById('rateR'), rateV = document.getElementById('rateV');
+
+function fillVoices(list){
+  voiceSel.innerHTML = '';
+  if(!TTS.supported){
+    voiceSel.innerHTML = '<option>Μη διαθέσιμη σε αυτό το πρόγραμμα περιήγησης</option>';
+    voiceSel.disabled = true;
+    voiceNote.textContent = 'Δοκίμασε Chrome, Edge ή Safari για να ακούς τις ερωτήσεις.';
+    return;
+  }
+  if(!list.length){
+    voiceSel.innerHTML = '<option>Δεν βρέθηκε ελληνική φωνή</option>';
+    voiceSel.disabled = true;
+    voiceNote.textContent = 'Δοκίμασε πρώτα το κουμπί «Δοκίμασε τη φωνή» — σε iPhone/iPad η λίστα γεμίζει μόνο μετά την πρώτη ανάγνωση. '
+      + 'Αν πάλι δεν ακούγεται: Android → Ρυθμίσεις → Προσβασιμότητα → Έξοδος μετατροπής κειμένου σε ομιλία → Ελληνικά · '
+      + 'iPhone/iPad → Ρυθμίσεις → Προσβασιμότητα → Εκφώνηση περιεχομένου → Φωνές → Ελληνικά (κατέβασε την «Ενισχυμένη») · '
+      + 'Windows → Ρυθμίσεις → Ώρα και γλώσσα → Ομιλία → Προσθήκη φωνών.';
+    return;
+  }
+  list.forEach((v,i)=>{
+    const o = document.createElement('option');
+    o.value = i;
+    const nice = /natural|neural|premium|enhanced|online|wavenet/i.test(v.name) ? ' ⭐ φυσική' : '';
+    o.textContent = v.name + nice;
+    voiceSel.appendChild(o);
+  });
+  voiceSel.disabled = false;
+  voiceSel.value = 0;
+  TTS.setVoice(list[0]);
+  voiceNote.textContent = list.length > 1
+    ? 'Διάλεξε όποια φωνή σας αρέσει περισσότερο — οι φωνές με ⭐ ακούγονται πιο φυσικές.'
+    : 'Αν θέλεις πιο φυσική φωνή, κατέβασε μια «ενισχυμένη/natural» ελληνική φωνή από τις ρυθμίσεις της συσκευής σου.';
+}
+TTS.whenReady(fillVoices);
+
+voiceSel.addEventListener('change', ()=>{
+  const v = TTS.list()[Number(voiceSel.value)];
+  if(v){ TTS.setVoice(v); TTS.stop(); }
+});
+rateR.addEventListener('input', ()=>{
+  const r = rateR.value/100;
+  TTS.setRate(r); rateV.textContent = r.toFixed(2) + '×';
+});
+document.getElementById('testVoice').addEventListener('click', (e)=>{
+  speak('Γεια σου! Είμαι η Σοφούλα η κουκουβάγια και θα διαβάζω μαζί σου τις ερωτήσεις.', e.currentTarget);
+  /* Σε iPhone/iPad η λίστα φωνών γεμίζει μόνο μετά την πρώτη εκφώνηση */
+  setTimeout(()=>{ if(!TTS.list().length) fillVoices(TTS.refresh()); }, 1200);
+});
+
+document.getElementById('resetLook').addEventListener('click', ()=>{
+  sizeR.value=100; trackR.value=0; leadR.value=16;
+  root.style.setProperty('--f-scale',1); root.style.setProperty('--track','0em'); root.style.setProperty('--leading',1.6);
+  sizeV.textContent='100%'; trackV.textContent='0'; leadV.textContent='1.6';
+  root.setAttribute('data-font','play');
+  document.querySelectorAll('[data-font]').forEach(x=>x.setAttribute('aria-pressed', x.dataset.font==='play'));
+  rateR.value = 95; rateV.textContent = '0.95×'; TTS.setRate(0.95);
+  if(!voiceSel.disabled && TTS.list().length){ voiceSel.value = 0; TTS.setVoice(TTS.list()[0]); }
+  TTS.stop();
+});
+
+window.addEventListener('beforeunload', stopSpeech);
+
+/* ===================== ΕΚΚΙΝΗΣΗ ===================== */
+drawTrail();
+renderQuestion(0);
+</script>
+</body>
+</html>
